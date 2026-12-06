@@ -1,0 +1,8 @@
+Internal Expense Report
+
+Department: Finance
+
+The department recorded USD 265,000 in operational
+expenses. Receipts have been submitted to Finance
+for reconciliation and reimbursement approval.
+Internal reference: NXG-DOC-0144

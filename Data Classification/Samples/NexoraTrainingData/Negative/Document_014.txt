@@ -1,0 +1,8 @@
+Internal Expense Report
+
+Department: Security
+
+The department recorded USD 67,000 in operational
+expenses. Receipts have been submitted to Finance
+for reconciliation and reimbursement approval.
+Internal reference: NXG-DOC-0014

@@ -1,0 +1,8 @@
+NEXORA GLOBAL
+Human Resources Department
+
+Employee Name: Sarah Mitchell
+Employee ID: NXG-EMP-10452
+Department: Human Resources
+Designation: HR Manager
+Employment Status: Active

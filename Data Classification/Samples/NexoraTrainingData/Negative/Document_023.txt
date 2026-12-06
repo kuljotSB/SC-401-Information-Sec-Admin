@@ -1,0 +1,9 @@
+Employee Onboarding
+
+Department: Marketing
+
+New employees must complete identity verification,
+security awareness training and account registration.
+Managers should schedule an introductory meeting
+and review internal workplace procedures.
+Internal reference: NXG-DOC-0023

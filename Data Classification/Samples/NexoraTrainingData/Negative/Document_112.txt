@@ -1,0 +1,9 @@
+IT Support Record
+
+Department: Security
+
+The support team investigated a workstation issue.
+The affected application was restarted and updated.
+Users should report recurring incidents through
+the internal service desk.
+Internal reference: NXG-DOC-0112

@@ -1,0 +1,9 @@
+Response to client requirements
+
+Following discussions with Nova Healthcare, we recommend
+a tailored AI Transformation solution.
+
+Estimated investment: USD 39,000.
+Implementation schedule: 11 weeks.
+Expected outputs: Technical documentation and operational support.
+Any additional scope requires commercial approval.

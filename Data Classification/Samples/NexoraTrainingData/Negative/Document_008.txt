@@ -1,0 +1,8 @@
+Employee Training Guide
+
+Department: Finance
+
+Participants must complete the assigned learning
+modules and submit the knowledge assessment.
+Training completion will be recorded by HR.
+Internal reference: NXG-DOC-0008

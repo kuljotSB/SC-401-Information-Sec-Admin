@@ -1,0 +1,8 @@
+Client Support Summary
+
+Customer: Vertex Industries
+
+The support team resolved reported application
+issues. Service availability has been restored.
+The incident is closed and monitoring will continue.
+Internal reference: NXG-DOC-0048

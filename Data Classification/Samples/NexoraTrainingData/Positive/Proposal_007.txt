@@ -1,0 +1,9 @@
+Response to client requirements
+
+Following discussions with Nova Healthcare, we recommend
+a tailored Cloud Migration solution.
+
+Estimated investment: USD 211,000.
+Implementation schedule: 18 weeks.
+Expected outputs: Technical documentation and operational support.
+Any additional scope requires commercial approval.

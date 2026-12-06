@@ -1,0 +1,9 @@
+Response to client requirements
+
+Following discussions with Orion Financial Services, we recommend
+a tailored Digital Workplace Deployment solution.
+
+Estimated investment: USD 115,000.
+Implementation schedule: 10 weeks.
+Expected outputs: Security assessment and remediation plan.
+Any additional scope requires commercial approval.

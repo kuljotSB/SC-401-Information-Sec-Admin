@@ -1,0 +1,9 @@
+Response to client requirements
+
+Following discussions with Apex Manufacturing, we recommend
+a tailored Digital Workplace Deployment solution.
+
+Estimated investment: USD 240,000.
+Implementation schedule: 5 weeks.
+Expected outputs: Solution design and production deployment.
+Any additional scope requires commercial approval.

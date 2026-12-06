@@ -1,0 +1,9 @@
+Response to client requirements
+
+Following discussions with Apex Manufacturing, we recommend
+a tailored Cybersecurity Assessment solution.
+
+Estimated investment: USD 36,000.
+Implementation schedule: 11 weeks.
+Expected outputs: Security assessment and remediation plan.
+Any additional scope requires commercial approval.
