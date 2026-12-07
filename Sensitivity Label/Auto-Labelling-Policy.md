@@ -206,18 +206,18 @@ Rerun the simulation.
 
 Verify that `NXG-EMP-99999` no longer matches because it does not exist in the reference dataset.
 
-## Important Notes
+## Test with an Email
 
-- Service-side auto-labelling does not require user interaction.
-- SharePoint and OneDrive policies can evaluate existing and newly added supported files.
-- Exchange policies evaluate emails in transit.
-- Simulation mode does not apply labels.
-- Simulation and automatic labelling are asynchronous and can take time.
-- Manually applied labels are generally preserved by default.
-- Label priority influences replacement of automatically applied labels.
-- Service-side auto-labelling does not apply content markings to existing SharePoint and OneDrive files.
-- Retain the policy for subsequent information protection labs.
+```
+Hi Team,
 
-## References
+Please process the following employee payroll record.
 
-- [Apply a Sensitivity Label Automatically](https://learn.microsoft.com/en-us/purview/apply-sensitivity-label-automatically)
+Employee Name: Sarah Mitchell
+Employee ID: NXG-EMP-10452
+Department: Human Resources
+Monthly Salary: USD 7,200
+
+Regards,
+Nexora Global HR
+```
