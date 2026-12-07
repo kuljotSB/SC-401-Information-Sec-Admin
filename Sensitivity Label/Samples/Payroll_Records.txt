@@ -1,0 +1,14 @@
+NEXORA GLOBAL
+CONFIDENTIAL PAYROLL RECORDS
+
+Employee Name: Sarah Mitchell
+Employee ID: NXG-EMP-10452
+Monthly Salary: USD 8500
+
+Employee Name: James Anderson
+Employee ID: NXG-EMP-10453
+Monthly Salary: USD 7200
+
+Employee Name: Priya Sharma
+Employee ID: NXG-EMP-10454
+Monthly Salary: USD 9100
