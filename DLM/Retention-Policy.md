@@ -1,213 +1,226 @@
 
-# Lab: Create and Configure a Retention Policy
+# Lab: Create and Publish a Retention Label
 
 ## Business Scenario
 
-Nexora Global requires employee emails, HR documents
-and business records to be retained for seven years.
+Nexora Global requires employee records and HR
+documentation to be retained for seven years.
 
-Employees should be able to continue modifying and
-deleting content during their normal business activities.
-
-However, the organization must preserve copies of
-the relevant content for compliance purposes.
-
-After seven years, eligible content should be
-automatically deleted.
+Instead of applying retention to every document
+within a SharePoint site or mailbox, the organization
+wants employees to classify individual records
+using retention labels.
 
 ## Prerequisites
 
 - Microsoft Purview Data Lifecycle Management licensing.
 - Appropriate compliance administrator permissions.
+- SharePoint Online test site.
 - Exchange Online test mailbox.
-- SharePoint test site.
 - OneDrive for Business test account.
 
-## Task 1: Create a Retention Policy
+## Task 1: Create a Retention Label
 
 Navigate to:
 
 Microsoft Purview > Solutions >
-Data Lifecycle Management > Policies >
-Retention policies
+Data Lifecycle Management > Retention labels
 
-Select New retention policy.
+Select Create a label.
 
 Configure:
 
 | Setting | Value |
 |---|---|
-| Name | Nexora Global - Corporate Data Retention |
-| Description | Retain corporate emails and documents for seven years to meet organizational compliance requirements |
+| Name | Nexora Employee Records |
+| Description for Users | Apply this label to employee records that must be retained for seven years. |
+| Description for Admins | Retention label for Nexora Global HR and employee documentation. |
+
+## Task 2: Configure Retention Settings
+
+Under Define label settings, select:
+
+Retain items forever or for a specific period.
+
+Configure:
+
+| Setting | Value |
+|---|---|
+| Retention Period | 7 years |
+| Start Retention Period | When items were labeled |
+| Action During Retention | Retain items |
+| Action After Retention | Delete items automatically |
+
+Do not configure the label to mark items as
+records or regulatory records.
+
+These capabilities will be covered separately
+under Records Management.
+
+Review the configuration and create the label.
+
+## Task 3: Create a Retention Label Publishing Policy
+
+After creating the retention label, select:
+
+Publish this label
+
+Alternatively, navigate to:
+
+Data Lifecycle Management > Policies > Label policies
+
+Select Publish labels.
+
+Configure:
+
+| Setting | Value |
+|---|---|
+| Retention Label | Nexora Employee Records |
 | Administrative Units | Full directory |
 | Policy Scope | Static |
+| Policy Name | Nexora Global - Retention Label Policy |
+| Description | Publish the employee records retention label to designated organizational locations. |
 
-## Task 2: Configure Policy Locations
+## Task 4: Configure Policy Locations
 
-Configure the following locations:
+Enable the following locations:
 
 | Location | Status |
 |---|---|
 | Exchange mailboxes | Enabled |
 | SharePoint sites | Enabled |
 | OneDrive accounts | Enabled |
-| Microsoft 365 Group mailboxes and sites | Disabled |
+| Microsoft 365 Group mailboxes and sites | As required |
 | Exchange public folders | Disabled |
-| Other locations | Disabled |
 
-Configure specific inclusions:
+Include the designated test mailbox,
+SharePoint site and OneDrive account.
 
-### Exchange Online
-
-Include the designated test mailbox.
-
-### SharePoint Online
-
-Include a dedicated Nexora Global test site.
-
-If the site is connected to a Microsoft 365 group,
+For Microsoft 365 group-connected SharePoint sites,
 use the Microsoft 365 Group mailboxes and sites
-location for that site instead.
+location as appropriate.
 
-### OneDrive
+Review the configuration and publish the policy.
 
-Include the designated test user's OneDrive account.
-
-Do not apply the policy to all organizational
-mailboxes and sites.
-
-## Task 3: Configure Retention Settings
-
-Under Decide if you want to retain content,
-delete it, or both, configure:
-
-| Setting | Value |
-|---|---|
-| Retention Action | Retain items for a specific period |
-| Retention Period | 7 years |
-| Start Retention Period | When items were created |
-| At End of Retention Period | Delete items automatically |
-
-Review the configuration and submit the policy.
-
-Do not enable Preservation Lock for this lab.
-
-## Task 4: Verify Policy Deployment
-
-Navigate to:
-
-Data Lifecycle Management > Policies >
-Retention policies
-
-Select:
-
-Nexora Global - Corporate Data Retention
-
-Review the policy distribution status.
-
-Wait until the policy has been successfully deployed.
-
-Retention policies can take up to seven days
-to become effective.
+Allow up to seven days for the retention label
+to become available in the selected locations.
 
 ## Task 5: Prepare Testing Documents
 
-Create the following document:
+Create the following documents.
 
-Nexora_Employee_Record.docx
-
-Contents:
+### Employee_Record.docx
 
 NEXORA GLOBAL - EMPLOYEE RECORD
 
 Employee Name: Sarah Mitchell
 Employee ID: NXG-EMP-10452
 Department: Human Resources
-Designation: HR Manager
 Annual Salary: USD 86,400
 
-Create another document:
-
-Nexora_Company_Announcement.docx
-
-Contents:
+### Company_Announcement.docx
 
 NEXORA GLOBAL - COMPANY ANNOUNCEMENT
 
-The annual employee engagement event will take
-place next Friday.
+The annual employee engagement event will
+take place next Friday.
 
 All employees are invited to participate.
 
-Upload both documents to the SharePoint test site.
+Upload both documents to the designated
+SharePoint document library.
 
-Upload copies to the test user's OneDrive.
+## Task 6: Manually Apply a Retention Label
 
-Note that retention policies apply at the container
-level and do not require sensitive information
-types or sensitivity labels.
+Navigate to the SharePoint document library.
 
-## Task 6: Test SharePoint Retention
+Select Employee_Record.docx.
 
-Once the retention policy is effective:
+Open the Details pane.
 
-1. Open the SharePoint document library.
-2. Modify Nexora_Employee_Record.docx.
-3. Change the annual salary to USD 90,000.
-4. Save the document.
-5. Delete the document.
-6. Remove the synthetic document from the recycle bin.
+Locate the Apply label field.
 
-Expected behavior:
+Select:
 
-- The user can modify the document.
-- The user can delete the document.
-- The original content is preserved for compliance.
-- Retained copies are stored in the Preservation
-  Hold Library.
+Nexora Employee Records
 
-## Task 7: Explore the Preservation Hold Library
+Leave Company_Announcement.docx unlabelled.
 
-Sign in as a site collection administrator.
+Verify the retention label applied to the
+employee record.
+
+The retention period begins when the label
+is applied to the document.
+
+## Task 7: Test Retention Behavior
+
+Modify Employee_Record.docx.
+
+Change the annual salary to USD 90,000.
+
+Save the document.
+
+Attempt to delete the document.
+
+Depending on tenant retention settings,
+the deletion may be allowed or restricted.
+
+If deletion is permitted, the retained content
+is preserved in the Preservation Hold Library.
+
+The label does not declare the document as
+a record, so record-specific restrictions
+do not apply.
+
+## Task 8: Configure a Default Retention Label
+
+Create a dedicated SharePoint document library:
+
+Nexora HR Records
 
 Navigate to:
 
-SharePoint site > Settings > Site contents
+Library settings >
+Apply label to items in this list or library
 
-Locate the Preservation Hold Library, if visible.
+Configure:
 
-Alternatively, navigate to:
+| Setting | Value |
+|---|---|
+| Default Retention Label | Nexora Employee Records |
+| Apply to Existing Items | Enabled, if available |
 
-https://<tenant>.sharepoint.com/sites/<site>/PreservationHoldLibrary
+Upload a new document:
 
-Review the retained file information, if available.
+Payroll_Record.docx
 
-The library is automatically created when SharePoint
-needs to preserve content.
+Employee Name: James Anderson
+Employee ID: NXG-EMP-10453
+Department: Finance
+Monthly Salary: USD 8,500
 
-Do not manually modify, move or delete files
-inside the Preservation Hold Library.
+Verify that the default retention label
+is automatically applied.
 
-For supported content investigation and retrieval,
-use Microsoft Purview eDiscovery.
+This demonstrates location-based default
+retention labelling without requiring
+an auto-apply retention label policy.
 
-## Task 8: Test OneDrive Retention
+## Task 9: Apply a Retention Label in OneDrive
 
-Open the test user's OneDrive.
+Navigate to the test user's OneDrive.
 
-Modify and delete the synthetic employee record.
+Upload a copy of Employee_Record.docx.
 
-Expected behavior:
+Open the document's Details pane.
 
-- The document disappears from the user's normal
-  OneDrive view.
-- The retained content remains preserved for
-  compliance purposes.
+Select the retention label:
 
-OneDrive also uses a Preservation Hold Library
-to store retained content.
+Nexora Employee Records
 
-## Task 9: Test Exchange Online Retention
+Verify that the label has been applied.
+
+## Task 10: Apply a Retention Label in Outlook
 
 Send an email to the designated test mailbox.
 
@@ -217,35 +230,26 @@ Nexora Global - Employee Payroll Record
 
 Body:
 
-Employee Name: James Anderson
-Employee ID: NXG-EMP-10453
-Department: Finance
-Monthly Salary: USD 8,500
+Employee Name: Priya Sharma
+Employee ID: NXG-EMP-10454
+Department: Security
+Monthly Salary: USD 7,500
 
-After confirming receipt:
+Open Outlook on the web.
 
-1. Delete the email.
-2. Remove the email from Deleted Items.
-3. Purge the synthetic email from recoverable
-   items if the option is available.
+Select the email.
 
-Expected behavior:
+Select Assign policy from the available
+message actions.
 
-Exchange preserves the content required by
-the retention policy in Recoverable Items.
+Under Retention policy, select:
 
-The email can disappear from the user's normal
-mailbox view while remaining available for
-compliance investigations.
+Nexora Employee Records
 
-## Task 10: Verify Retention Using PowerShell
+Verify the applied retention policy
+on the email.
 
-Install the Exchange Online PowerShell module
-if not already installed:
-
-```powershell
-Install-Module ExchangeOnlineManagement -Scope CurrentUser
-```
+## Task 11: Verify the Configuration Using PowerShell
 
 Connect to Security & Compliance PowerShell:
 
@@ -253,125 +257,63 @@ Connect to Security & Compliance PowerShell:
 Connect-IPPSSession
 ```
 
-Retrieve the retention policy:
+Retrieve the retention label:
 
 ```powershell
-Get-RetentionCompliancePolicy `
-    -Identity "Nexora Global - Corporate Data Retention" `
-    -DistributionDetail | Format-List
-```
-
-Retrieve the associated retention rule:
-
-```powershell
-Get-RetentionComplianceRule `
-    -Policy "Nexora Global - Corporate Data Retention" |
+Get-ComplianceTag `
+    -Identity "Nexora Employee Records" |
     Format-List
 ```
 
-Review:
+Retrieve the publishing policy:
 
-- Policy name.
-- Enabled status.
-- Distribution status.
-- Exchange locations.
-- SharePoint locations.
-- OneDrive locations.
-- Retention duration.
-- Retention action.
+```powershell
+Get-RetentionCompliancePolicy `
+    -Identity "Nexora Global - Retention Label Policy" `
+    -DistributionDetail |
+    Format-List
+```
 
-## Task 11: Verify Policy Scope Using Policy Lookup
+Retrieve the associated publishing rule:
 
-Navigate to:
+```powershell
+Get-RetentionComplianceRule `
+    -Policy "Nexora Global - Retention Label Policy" |
+    Format-List
+```
 
-Data Lifecycle Management > Policy lookup
+## Task 12: Clean Up
 
-Search using:
-
-- Test user's email address.
-- SharePoint site URL.
-- OneDrive site URL.
-
-Verify that the Nexora Global retention policy
-applies to the selected locations.
-
-## Task 12: Explore Retention Configuration Options
-
-Edit the retention policy and explore the following
-configuration options without saving the changes:
-
-| Configuration | Behavior |
-|---|---|
-| Retain items forever | Preserve content indefinitely |
-| Retain for a specific period, then do nothing | Preserve content for the specified period without automatic deletion |
-| Retain for a specific period, then delete | Preserve content and automatically delete eligible content after expiration |
-| Only delete items when they reach a certain age | Automatically delete aging content without imposing a retention requirement |
-
-## Task 13: Explore Static vs Adaptive Scopes
-
-Review the available policy scope types.
-
-### Static Scope
-
-Administrators explicitly select users, sites
-or groups to include or exclude.
-
-### Adaptive Scope
-
-Membership is dynamically determined using
-configured attributes and query conditions.
-
-Example:
-
-Department equals Human Resources
-
-New users matching the adaptive scope criteria
-can automatically become subject to the policy.
-
-Adaptive scopes must be created before they
-can be selected in a retention policy.
-
-## Task 14: Explore Preservation Lock
-
-Explain that Preservation Lock prevents
-administrators from disabling, deleting or
-making a retention policy less restrictive.
-
-Do not enable Preservation Lock in the lab.
-
-Once locked, the policy cannot be unlocked.
-
-## Task 15: Clean Up
-
-- Disable or remove the lab-specific retention policy.
+- Remove the default library retention label.
+- Remove retention labels from test items where permitted.
+- Disable or remove the label publishing policy.
 - Delete synthetic testing documents where permitted.
-- Retain the existing sensitivity labels and DLP policies.
-- Do not manually delete Preservation Hold Library content.
+- Retain the retention label for subsequent labs.
 
-Removal of retention settings and subsequent cleanup
-may not occur immediately.
+Removing a publishing policy does not automatically
+remove retention labels already applied to content.
 
 ## Important Notes
 
-- Retention policies apply at the container level.
 - Retention labels apply at the individual item level.
-- Retention does not necessarily prevent user deletion.
-- Deleted content can be preserved for compliance.
-- Retention takes precedence over deletion under
-  the standard principles of retention.
-- The longest applicable retention period wins.
-- Retention periods can begin from creation or,
-  for supported file locations, last modification.
-- Retention policy deployment can take up to seven days.
-- Automatic deletion is asynchronous.
-- Preservation Lock is irreversible.
+- Publishing policies make retention labels available
+  for manual application.
+- Publishing a label does not automatically apply it.
+- A document can have one retention label and one
+  sensitivity label simultaneously.
+- Retention labels persist when content is moved
+  between supported Microsoft 365 locations.
+- Default retention labels can be configured for
+  SharePoint libraries, folders and document sets.
+- Auto-apply retention label policies can apply
+  labels based on supported content conditions.
+- Retention label publishing can take up to seven days.
+- Retention labels do not necessarily prevent deletion.
 
 ## References
 
-https://learn.microsoft.com/en-us/purview/create-retention-policies
+https://learn.microsoft.com/en-us/purview/create-apply-retention-labels
 
 https://learn.microsoft.com/en-us/purview/retention
-
-https://learn.microsoft.com/en-us/purview/retention-policies-sharepoint
 
 https://learn.microsoft.com/en-us/purview/retention-settings
