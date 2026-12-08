@@ -303,7 +303,7 @@ Configure:
 
 Under Activities - operations names, enter:
 
-New-DlpCompliancePolicy,Set-DlpCompliancePolicy,New-DlpComplianceRule,Set-DlpComplianceRule,New-Label,Set-Label,New-ComplianceTag,New-RetentionCompliancePolicy
+New-DlpCompliancePolicy, Set-DlpCompliancePolicy, New-DlpComplianceRule, Set-DlpComplianceRule, New-Label, Set-Label, New-ComplianceTag, New-RetentionCompliancePolicy
 
 Run the search.
 
